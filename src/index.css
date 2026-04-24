@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-ice: #f8fafc;
+    --text-ink: #0f172a;
+    --soft-border: rgba(148, 163, 184, 0.25);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Space Grotesk", sans-serif;
+    color: var(--text-ink);
+    background:
+      radial-gradient(circle at 0% 0%, #fdf2f8 0%, transparent 28%),
+      radial-gradient(circle at 100% 100%, #e0f2fe 0%, transparent 32%),
+      var(--bg-ice);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Syne", sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .ui-page {
+    @apply rounded-3xl border border-slate-200/70 bg-white/75 p-4 shadow-xl backdrop-blur-md md:p-7;
+  }
+
+  .ui-title {
+    @apply text-2xl font-bold text-slate-900 md:text-3xl;
+  }
+
+  .ui-subtitle {
+    @apply text-sm text-slate-500;
+  }
+
+  .ui-card {
+    @apply rounded-2xl border border-slate-200/70 bg-white/85 p-5 shadow-sm;
+  }
+
+  .ui-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none ring-cyan-500/50 transition focus:ring;
+  }
+
+  .ui-select {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none ring-cyan-500/50 transition focus:ring;
+  }
+
+  .ui-textarea {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none ring-cyan-500/50 transition focus:ring;
+  }
+
+  .ui-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700;
+  }
+
+  .ui-btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100;
+  }
+
+  .ui-stat {
+    @apply rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-sm;
+  }
+}
+
+@layer utilities {
+  .soft-scrollbar::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .soft-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .soft-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgba(71, 85, 105, 0.35);
+  }
+}
